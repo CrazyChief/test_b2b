@@ -45,9 +45,9 @@ if settings.SWAGGER_ENABLED:
     SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
     schema_view = get_schema_view(
         openapi.Info(
-            title="Invoicer API",
+            title="Test B2B API",
             default_version="v1",
-            description="Provides API documentation for the Invoicer application.",
+            description="Provides API documentation for the Test B2B application.",
             terms_of_service="https://www.google.com/policies/terms/",
             contact=openapi.Contact(email="contact@snippets.local"),
             license=openapi.License(name="BSD License"),

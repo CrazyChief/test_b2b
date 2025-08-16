@@ -90,6 +90,7 @@ THIRD_PARTY_APPS = [
     "health_check.cache",
     "health_check.contrib.psutil",  # disk and memory utilization; requires psutil
     "corsheaders",
+    "django_extensions",
 ]
 
 HEALTH_CHECK = {"DISK_USAGE_MAX": None}
