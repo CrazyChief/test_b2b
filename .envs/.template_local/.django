@@ -1,0 +1,19 @@
+# General
+# ------------------------------------------------------------------------------
+USE_DOCKER=yes
+IPYTHONDIR=/app/.ipython
+DATABASE_URL=postgres://local:local@postgres:5432/local_db
+DJANGO_DEFAULT_FROM_EMAIL=info@local.app
+DJANGO_DEBUG=
+DISABLE_ADMIN_PANEL=
+
+SWAGGER_ENABLED=1
+
+# CORS
+# ------------------------------------------------------------------------------
+CORS_ALLOWED_ORIGINS=
+CSRF_TRUSTED_ORIGINS=
+
+# Cache
+# ------------------------------------------------------------------------------
+REDIS_URL=

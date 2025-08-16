@@ -1,2 +1,20 @@
+pytz==2025.2  # https://github.com/stub42/pytz
+argon2-cffi==25.1.0  # https://github.com/hynek/argon2_cffi
+psutil==7.0.0  # https://github.com/giampaolo/psutil
+psycopg2==2.9.10  # https://github.com/psycopg/psycopg2
+redis==5.2.1  # https://github.com/redis/redis-py
+
 # Django related
-django <= 5.2.4
+django <= 5.2.4 # https://www.djangoproject.com/
+django-environ==0.12.0  # https://github.com/joke2k/django-environ
+django-model-utils==5.0.0  # https://github.com/jazzband/django-model-utils
+django-health-check==3.20.0  # https://github.com/KristianOellegaard/django-health-check
+django-cors-headers==4.7.0  # https://github.com/adamchainz/django-cors-headers
+
+# Django REST Framework
+djangorestframework <= 3.16.0 # https://github.com/encode/django-rest-framework
+djangorestframework-jsonapi==8.0.0  # https://github.com/django-json-api/django-rest-framework-json-api
+
+# Swagger
+# ------------------------------------------------------------------------------
+drf-yasg[validation]==1.21.10    # https://github.com/axnsan12/drf-yasg/
