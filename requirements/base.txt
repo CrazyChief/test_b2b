@@ -1,0 +1,2 @@
+# Django related
+django <= 5.2.4
