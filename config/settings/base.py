@@ -96,6 +96,7 @@ THIRD_PARTY_APPS = [
 HEALTH_CHECK = {"DISK_USAGE_MAX": None}
 
 LOCAL_APPS = [
+    "apps.wallets.apps.WalletsConfig",
 ]
 
 # https://docs.djangoproject.com/en/dev/ref/settings/#installed-apps
