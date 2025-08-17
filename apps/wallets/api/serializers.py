@@ -1,9 +1,9 @@
 from decimal import Decimal
-from rest_framework_json_api.relations import ResourceRelatedField
+
 from rest_framework import serializers
+from rest_framework_json_api.relations import ResourceRelatedField
 
-from apps.wallets.models import Wallet, Transaction
-
+from apps.wallets.models import Transaction, Wallet
 
 
 class WalletSerializer(serializers.ModelSerializer):
@@ -14,12 +14,7 @@ class WalletSerializer(serializers.ModelSerializer):
     class Meta:
         model = Wallet
         fields = "__all__"
-        read_only_fields = (
-            "id",
-            "balance",
-            "created",
-            "modified"
-        )
+        read_only_fields = ("id", "balance", "created", "modified")
 
 
 def validate_txid_len(value):
@@ -52,19 +47,8 @@ class TransactionSerializer(serializers.ModelSerializer):
     class Meta:
         model = Transaction
         fields = "__all__"
-        read_only_fields = (
-            "id",
-            "created",
-            "modified"
-        )
-        extra_kwargs = {
-            "txid": {
-                "validators": [
-                    validate_txid_len,
-                    validate_txid_unique
-                ]
-            }
-        }
+        read_only_fields = ("id", "created", "modified")
+        extra_kwargs = {"txid": {"validators": [validate_txid_len, validate_txid_unique]}}
 
     def validate_balance(self, wallet: Wallet, amount: Decimal):
         """
@@ -81,10 +65,7 @@ class TransactionSerializer(serializers.ModelSerializer):
         Create a new transaction and update the wallet balance.
         """
 
-        self.validate_balance(
-            wallet=validated_data.get("wallet"),
-            amount=validated_data.get("amount")
-        )
+        self.validate_balance(wallet=validated_data.get("wallet"), amount=validated_data.get("amount"))
 
         instance = super().create(validated_data)
         self.update_balance(instance, validated_data.get("amount"))
@@ -102,10 +83,7 @@ class TransactionSerializer(serializers.ModelSerializer):
         if is_amount_changed:
             # Need to account difference in the amount
             amount_difference = validated_data.get("amount", instance.amount) - instance.amount
-            self.validate_balance(
-                wallet=instance.wallet,
-                amount=amount_difference
-            )
+            self.validate_balance(wallet=instance.wallet, amount=amount_difference)
 
         instance = super().update(instance, validated_data)
 
@@ -122,8 +100,5 @@ class TransactionSerializer(serializers.ModelSerializer):
         """
         wallet = instance.wallet
 
-
         wallet.balance += value
         wallet.save()
-
-

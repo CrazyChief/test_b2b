@@ -1,4 +1,5 @@
 from decimal import Decimal
+
 from django.db import models
 from django.utils.translation import gettext_lazy as _
 from model_utils.models import TimeStampedModel, UUIDModel
@@ -17,7 +18,6 @@ class Wallet(UUIDModel, TimeStampedModel):
     class Meta:
         verbose_name = _("Wallet")
         verbose_name_plural = _("Wallets")
-
 
 
 class Transaction(UUIDModel, TimeStampedModel):

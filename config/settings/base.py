@@ -12,7 +12,6 @@ https://docs.djangoproject.com/en/4.0/ref/settings/
 
 import environ
 
-
 ROOT_DIR = environ.Path(__file__) - 3  # (test_b2b/config/settings/base.py - 3 = test_b2b/)
 APPS_DIR = ROOT_DIR.path("apps")
 
@@ -36,6 +35,7 @@ DEBUG = env.bool("DJANGO_DEBUG", False)
 # In Windows, this must be set to your system time zone.
 TIME_ZONE = "Europe/Athens"
 # https://docs.djangoproject.com/en/dev/ref/settings/#language-code
+
 
 def gettext(s: str) -> str:
     """Make text callable"""
@@ -269,12 +269,11 @@ LOGGING = {
 REST_FRAMEWORK = {
     "PAGE_SIZE": 10,
     "EXCEPTION_HANDLER": "rest_framework_json_api.exceptions.exception_handler",
-    "DEFAULT_PAGINATION_CLASS":
-        "rest_framework_json_api.pagination.JsonApiPageNumberPagination",
+    "DEFAULT_PAGINATION_CLASS": "rest_framework_json_api.pagination.JsonApiPageNumberPagination",
     "DEFAULT_PARSER_CLASSES": (
         "rest_framework_json_api.parsers.JSONParser",
         "rest_framework.parsers.FormParser",
-        "rest_framework.parsers.MultiPartParser"
+        "rest_framework.parsers.MultiPartParser",
     ),
     "DEFAULT_RENDERER_CLASSES": (
         "rest_framework_json_api.renderers.JSONRenderer",
@@ -283,7 +282,7 @@ REST_FRAMEWORK = {
         # If performance testing, enable:
         # "example.utils.BrowsableAPIRendererWithoutForms",
         # Otherwise, to play around with the browseable API, enable:
-        "rest_framework_json_api.renderers.BrowsableAPIRenderer"
+        "rest_framework_json_api.renderers.BrowsableAPIRenderer",
     ),
     "DEFAULT_METADATA_CLASS": "rest_framework_json_api.metadata.JSONAPIMetadata",
     "DEFAULT_FILTER_BACKENDS": (
@@ -293,10 +292,8 @@ REST_FRAMEWORK = {
         "rest_framework.filters.SearchFilter",
     ),
     "SEARCH_PARAM": "filter[search]",
-    "TEST_REQUEST_RENDERER_CLASSES": (
-        "rest_framework_json_api.renderers.JSONRenderer",
-    ),
-    "TEST_REQUEST_DEFAULT_FORMAT": "vnd.api+json"
+    "TEST_REQUEST_RENDERER_CLASSES": ("rest_framework_json_api.renderers.JSONRenderer",),
+    "TEST_REQUEST_DEFAULT_FORMAT": "vnd.api+json",
 }
 
 
@@ -316,11 +313,10 @@ if SWAGGER_ENABLED:
     SWAGGER_SETTINGS = {
         "SECURITY_DEFINITIONS": {"Bearer": {"type": "apiKey", "name": "Authorization", "in": "header"}},
         "DEFAULT_AUTO_SCHEMA_CLASS": "apps.core.swagger.CustomSwaggerAutoSchema",  # Overridden
-
         "DEFAULT_FIELD_INSPECTORS": [
             "drf_yasg_json_api.inspectors.NamesFormatFilter",  # Replaces CamelCaseJSONFilter
-            "drf_yasg.inspectors.RecursiveFieldInspector",  
-            "drf_yasg_json_api.inspectors.XPropertiesFilter",  # Added 
+            "drf_yasg.inspectors.RecursiveFieldInspector",
+            "drf_yasg_json_api.inspectors.XPropertiesFilter",  # Added
             "drf_yasg_json_api.inspectors.JSONAPISerializerSmartInspector",  # Added
             "drf_yasg.inspectors.ReferencingSerializerInspector",
             "drf_yasg_json_api.inspectors.IntegerIDFieldInspector",  # Added
@@ -330,15 +326,14 @@ if SWAGGER_ENABLED:
             "drf_yasg.inspectors.JSONFieldInspector",
             "drf_yasg.inspectors.HiddenFieldInspector",
             "drf_yasg_json_api.inspectors.ManyRelatedFieldInspector",  # Added
-            "drf_yasg_json_api.inspectors.IntegerPrimaryKeyRelatedFieldInspector",  # Added 
+            "drf_yasg_json_api.inspectors.IntegerPrimaryKeyRelatedFieldInspector",  # Added
             "drf_yasg.inspectors.RelatedFieldInspector",
             "drf_yasg.inspectors.SerializerMethodFieldInspector",
             "drf_yasg.inspectors.SimpleFieldInspector",
             "drf_yasg.inspectors.StringDefaultFieldInspector",
-
         ],
         "DEFAULT_FILTER_INSPECTORS": [
-            "drf_yasg_json_api.inspectors.DjangoFilterInspector",  # Added (optional), requires django_filter 
+            "drf_yasg_json_api.inspectors.DjangoFilterInspector",  # Added (optional), requires django_filter
             "drf_yasg.inspectors.CoreAPICompatInspector",
         ],
         "DEFAULT_PAGINATOR_INSPECTORS": [
