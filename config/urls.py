@@ -21,6 +21,13 @@ from rest_framework import permissions
 from apps.core.swagger import CustomSchemaGenerator
 
 urlpatterns = [
+    path("_status/", include("health_check.urls")),
+]
+
+# API URLs
+urlpatterns += [
+    path("api/v1/wallets/", include("apps.wallets.api.urls")),
+    path("api/", include("config.api_router")),
 ]
 
 if not settings.DISABLE_ADMIN_PANEL:
