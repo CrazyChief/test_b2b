@@ -1,3 +1,4 @@
+from decimal import Decimal
 from django.db import models
 from django.utils.translation import gettext_lazy as _
 from model_utils.models import TimeStampedModel, UUIDModel
@@ -11,7 +12,7 @@ class Wallet(UUIDModel, TimeStampedModel):
     """
 
     label = models.CharField(max_length=100, unique=True, verbose_name=_("label"))
-    balance = models.DecimalField(max_digits=30, decimal_places=18)
+    balance = models.DecimalField(max_digits=30, decimal_places=18, default=Decimal("0.00"), verbose_name=_("balance"))
 
     class Meta:
         verbose_name = _("Wallet")
