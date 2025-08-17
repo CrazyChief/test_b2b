@@ -19,4 +19,4 @@ djangorestframework-jsonapi==8.0.0  # https://github.com/django-json-api/django-
 
 # Swagger
 # ------------------------------------------------------------------------------
-drf-yasg[validation]==1.21.10    # https://github.com/axnsan12/drf-yasg/
+drf-yasg-json-api==0.9.1    # https://github.com/glowka/drf-yasg-json-api
