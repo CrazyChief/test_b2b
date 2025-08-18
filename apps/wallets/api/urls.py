@@ -7,6 +7,8 @@ from apps.wallets.api.views import (
     WalletRetrieveUpdateAPIView,
 )
 
+app_name = "wallets"
+
 urlpatterns = [
     path(
         "<uuid:wallet_id>/transactions/<uuid:pk>/",

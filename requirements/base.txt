@@ -3,6 +3,7 @@ argon2-cffi==25.1.0  # https://github.com/hynek/argon2_cffi
 psutil==7.0.0  # https://github.com/giampaolo/psutil
 psycopg2==2.9.10  # https://github.com/psycopg/psycopg2
 redis==5.2.1  # https://github.com/redis/redis-py
+requests==2.32.4  # https://github.com/psf/requests
 
 # Django related
 django <= 5.2.4 # https://www.djangoproject.com/

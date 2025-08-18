@@ -50,6 +50,12 @@ class TransactionSerializer(serializers.ModelSerializer):
         read_only_fields = ("id", "created", "modified")
         extra_kwargs = {"txid": {"validators": [validate_txid_len, validate_txid_unique]}}
 
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        # Make wallet read-only for updates
+        if self.instance is not None:
+            self.fields["wallet"].read_only = True
+
     def validate_balance(self, wallet: Wallet, amount: Decimal):
         """
         Validate that the transaction amount does not move the wallet balance to less than zero.
