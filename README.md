@@ -35,7 +35,7 @@ Navigate to `http://localhost:8080/admin/`
 
 ## Other development tools
 
-`make test` # Run all tests
+`make test wallets` # Run wallets tests
 
 `make validate` # Run validation and format tools
 
